@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sparepartku - Sparepart Motor Yamaha Terpercaya</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ======================================================
+     NAVBAR
+====================================================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" onclick="showPage('home')">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Sparepartku</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Beranda</a></li>
+      <li><a href="#" onclick="showPage('produk')" class="nav-link" data-page="produk">Produk</a></li>
+      <li><a href="#" onclick="showPage('tentang')" class="nav-link" data-page="tentang">Tentang</a></li>
+      <li><a href="#" onclick="showPage('kontak')" class="nav-link" data-page="kontak">Kontak</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-cart" onclick="showPage('keranjang')" title="Keranjang">
+        🛒 <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <div id="authButtons">
+        <button class="btn-login" onclick="openModal('loginModal')">Masuk</button>
+        <button class="btn-register" onclick="openModal('registerModal')">Daftar</button>
+      </div>
+      <div id="userMenu" style="display:none">
+        <span class="user-greeting" id="userGreeting">Halo!</span>
+        <button class="btn-logout" onclick="logout()">Keluar</button>
+        <button class="btn-admin" id="adminBtn" style="display:none" onclick="showPage('admin')">Admin</button>
+      </div>
+      <button class="hamburger" onclick="toggleNav()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================================================
+     PAGE: HOME
+====================================================== -->
+<main id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-badge">🏆 Sparepart Original & Terpercaya</span>
+      <h1 class="hero-title">Semua Sparepart<br/><span class="text-accent">Yamaha</span> Ada Di Sini</h1>
+      <p class="hero-sub">Ribuan pilihan sparepart motor Yamaha original dan aftermarket. Garansi kualitas, harga terbaik, pengiriman cepat ke seluruh Indonesia.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('produk')">Belanja Sekarang →</button>
+        <button class="btn-ghost" onclick="scrollToSection('features')">Pelajari Lebih</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num">10K+</span><span class="stat-label">Produk</span></div>
+        <div class="stat-item"><span class="stat-num">50K+</span><span class="stat-label">Pelanggan</span></div>
+        <div class="stat-item"><span class="stat-num">99%</span><span class="stat-label">Puas</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <div class="hero-glow"></div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png" alt="Yamaha" class="hero-img" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/4169e1?text=YAMAHA'"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORI QUICK ACCESS -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kategori Produk</h2>
+        <p>Temukan sparepart berdasarkan kategori</p>
+      </div>
+      <div class="kategori-grid" id="kategoriGrid">
+        <!-- Diisi via JS -->
+        <div class="kat-skeleton"></div>
+        <div class="kat-skeleton"></div>
+        <div class="kat-skeleton"></div>
+        <div class="kat-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUK TERBARU -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <h2>Produk Unggulan</h2>
+        <p>Sparepart terlaris pilihan pelanggan</p>
+        <button class="btn-text" onclick="showPage('produk')">Lihat Semua →</button>
+      </div>
+      <div class="produk-grid" id="produkHomeGrid">
+        <!-- Diisi via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="section">
+    <div class="container">
+      <div class="fitur-grid">
+        <div class="fitur-card">
+          <div class="fitur-icon">🚚</div>
+          <h3>Pengiriman Cepat</h3>
+          <p>Proses pengiriman 1-3 hari kerja ke seluruh Indonesia dengan jasa ekspedisi terpercaya.</p>
+        </div>
+        <div class="fitur-card">
+          <div class="fitur-icon">🛡️</div>
+          <h3>Garansi Original</h3>
+          <p>Semua produk bergaransi keaslian. 100% sparepart original Yamaha dan merek ternama.</p>
+        </div>
+        <div class="fitur-card">
+          <div class="fitur-icon">💳</div>
+          <h3>Pembayaran Mudah</h3>
+          <p>Transfer bank, e-wallet, dan COD tersedia. Transaksi aman dan terlindungi.</p>
+        </div>
+        <div class="fitur-card">
+          <div class="fitur-icon">🔧</div>
+          <h3>Konsultasi Gratis</h3>
+          <p>Tim mekanik berpengalaman siap membantu memilih sparepart yang tepat untuk motor Anda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND PARTNER -->
+  <section class="section section-dark brands-section">
+    <div class="container">
+      <p class="brands-label">BRAND PARTNER KAMI</p>
+      <div class="brands-strip">
+        <span>YAMAHA</span><span>YAMALUBE</span><span>NGK</span><span>IRC</span>
+        <span>FDR</span><span>AHM</span><span>BOSCH</span><span>DENSO</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================
+     PAGE: PRODUK
+====================================================== -->
+<main id="page-produk" class="page">
+  <div class="page-header-bg">
+    <div class="container">
+      <h1 class="page-title">Katalog Produk</h1>
+      <p>Sparepart Motor Yamaha Original & Aftermarket</p>
+    </div>
+  </div>
+  <div class="container produk-layout">
+    <!-- SIDEBAR FILTER -->
+    <aside class="filter-sidebar">
+      <div class="filter-box">
+        <h3>🔍 Cari Produk</h3>
+        <input type="text" id="searchInput" placeholder="Nama produk, kode, tipe..." class="input-search" oninput="debounceSearch()"/>
+      </div>
+      <div class="filter-box">
+        <h3>📦 Kategori</h3>
+        <div class="filter-list" id="filterKategori">
+          <label class="filter-item active">
+            <input type="radio" name="kategori" value="0" checked onchange="filterProduk()"/> Semua Kategori
+          </label>
+        </div>
+      </div>
+      <div class="filter-box">
+        <h3>💰 Harga</h3>
+        <div class="price-range">
+          <input type="range" id="maxPrice" min="0" max="2000000" step="10000" value="2000000" oninput="updatePriceDisplay()"/>
+          <div class="price-labels">
+            <span>Rp 0</span>
+            <span id="maxPriceLabel">Rp 2.000.000</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-reset" onclick="resetFilter()">Reset Filter</button>
+    </aside>
+
+    <!-- PRODUK LISTING -->
+    <div class="produk-main">
+      <div class="produk-toolbar">
+        <span id="produkCount" class="produk-count">Memuat produk...</span>
+        <select id="sortSelect" class="select-sort" onchange="filterProduk()">
+          <option value="default">Urutan Default</option>
+          <option value="price_asc">Harga: Termurah</option>
+          <option value="price_desc">Harga: Termahal</option>
+          <option value="name_asc">Nama: A–Z</option>
+        </select>
+      </div>
+      <div class="produk-grid" id="produkGrid">
+        <!-- Diisi via JS -->
+      </div>
+      <div id="loadMoreWrap" class="load-more-wrap">
+        <button class="btn-load" onclick="loadMoreProduk()" id="loadMoreBtn">Muat Lebih Banyak</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ======================================================
+     PAGE: KERANJANG
+====================================================== -->
+<main id="page-keranjang" class="page">
+  <div class="page-header-bg">
+    <div class="container">
+      <h1 class="page-title">🛒 Keranjang Belanja</h1>
+    </div>
+  </div>
+  <div class="container keranjang-layout">
+    <div class="keranjang-items" id="keranjangItems">
+      <!-- Diisi via JS -->
+    </div>
+    <div class="keranjang-summary" id="keranjangSummary">
+      <div class="summary-box">
+        <h3>Ringkasan Pesanan</h3>
+        <div class="summary-line"><span>Subtotal</span><span id="subtotalDisplay">Rp 0</span></div>
+        <div class="summary-line"><span>Ongkos Kirim</span><span>Gratis</span></div>
+        <div class="summary-total"><span>Total</span><span id="totalDisplay">Rp 0</span></div>
+        <button class="btn-primary w-full" onclick="showCheckout()">Lanjut ke Checkout →</button>
+        <button class="btn-ghost w-full mt-sm" onclick="showPage('produk')">Lanjut Belanja</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ======================================================
+     PAGE: ADMIN
+====================================================== -->
+<main id="page-admin" class="page">
+  <div class="page-header-bg">
+    <div class="container">
+      <h1 class="page-title">⚙️ Dashboard Admin</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="admin-stats" id="adminStats">
+      <div class="admin-stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info"><span class="stat-val" id="statProduk">-</span><span class="stat-lbl">Total Produk</span></div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="stat-icon">🛒</div>
+        <div class="stat-info"><span class="stat-val" id="statPesanan">-</span><span class="stat-lbl">Total Pesanan</span></div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="stat-icon">👤</div>
+        <div class="stat-info"><span class="stat-val" id="statUser">-</span><span class="stat-lbl">Total User</span></div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info"><span class="stat-val" id="statRevenue">-</span><span class="stat-lbl">Total Revenue</span></div>
+      </div>
+    </div>
+
+    <!-- Tabs Admin -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchAdminTab('orders')">Kelola Pesanan</button>
+      <button class="tab-btn" onclick="switchAdminTab('produk')">Kelola Produk</button>
+    </div>
+
+    <div id="adminTabOrders" class="admin-tab-content active">
+      <h3>Daftar Pesanan</h3>
+      <div id="adminOrdersTable"></div>
+    </div>
+    <div id="adminTabProduk" class="admin-tab-content">
+      <h3>Daftar Produk</h3>
+      <button class="btn-primary mb-md" onclick="openModal('addProdukModal')">+ Tambah Produk</button>
+      <div id="adminProdukTable"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ======================================================
+     PAGE: TENTANG
+====================================================== -->
+<main id="page-tentang" class="page">
+  <div class="page-header-bg">
+    <div class="container">
+      <h1 class="page-title">Tentang Sparepartku</h1>
+    </div>
+  </div>
+  <div class="container tentang-wrap">
+    <div class="tentang-content">
+      <h2>Toko Sparepart Yamaha <span class="text-accent">Terpercaya</span></h2>
+      <p>Sparepartku hadir sejak 2018 sebagai platform e-commerce khusus sparepart motor Yamaha. Kami berkomitmen menyediakan produk original berkualitas dengan harga yang kompetitif.</p>
+      <p>Didukung oleh tim mekanik berpengalaman dan jaringan supplier resmi Yamaha, kami melayani lebih dari 50.000 pelanggan aktif di seluruh Indonesia.</p>
+      <div class="tentang-values">
+        <div class="value-item"><span>✅</span> Produk 100% Original</div>
+        <div class="value-item"><span>✅</span> Garansi Uang Kembali</div>
+        <div class="value-item"><span>✅</span> Support 7x24 Jam</div>
+        <div class="value-item"><span>✅</span> Pengiriman ke Seluruh Indonesia</div>
+      </div>
+    </div>
+    <div class="tentang-img-wrap">
+      <div class="tentang-card">
+        <div class="tentang-num">2018</div>
+        <p>Berdiri melayani Indonesia</p>
+      </div>
+      <div class="tentang-card accent">
+        <div class="tentang-num">50K+</div>
+        <p>Pelanggan puas</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ======================================================
+     PAGE: KONTAK
+====================================================== -->
+<main id="page-kontak" class="page">
+  <div class="page-header-bg">
+    <div class="container">
+      <h1 class="page-title">Hubungi Kami</h1>
+    </div>
+  </div>
+  <div class="container kontak-wrap">
+    <div class="kontak-info">
+      <h2>Info Kontak</h2>
+      <div class="kontak-item"><span>📍</span><div><strong>Alamat</strong><p>Jl. Yamaha Raya No.1, Jakarta Selatan 12345</p></div></div>
+      <div class="kontak-item"><span>📞</span><div><strong>Telepon</strong><p>0812-3456-7890</p></div></div>
+      <div class="kontak-item"><span>✉️</span><div><strong>Email</strong><p>cs@sparepartku.com</p></div></div>
+      <div class="kontak-item"><span>⏰</span><div><strong>Jam Operasional</strong><p>Senin–Sabtu, 08.00–20.00 WIB</p></div></div>
+    </div>
+    <div class="kontak-form-wrap">
+      <h2>Kirim Pesan</h2>
+      <form onsubmit="submitKontak(event)">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="kontakNama" placeholder="Nama Anda" required class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="kontakEmail" placeholder="email@contoh.com" required class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Subjek</label>
+          <input type="text" id="kontakSubjek" placeholder="Subjek pesan" required class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Pesan</label>
+          <textarea id="kontakPesan" rows="5" placeholder="Tulis pesan Anda..." required class="form-input"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full">Kirim Pesan →</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">⚡ Sparepartku</div>
+      <p>Platform sparepart motor Yamaha terlengkap dan terpercaya di Indonesia.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Beranda</a></li>
+        <li><a href="#" onclick="showPage('produk')">Produk</a></li>
+        <li><a href="#" onclick="showPage('tentang')">Tentang</a></li>
+        <li><a href="#" onclick="showPage('kontak')">Kontak</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Layanan</h4>
+      <ul>
+        <li><a href="#">Cara Pemesanan</a></li>
+        <li><a href="#">Kebijakan Retur</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Lacak Pesanan</a></li>
+      </ul>
+    </div>
+    <div class="footer-sosmed">
+      <h4>Ikuti Kami</h4>
+      <div class="sosmed-links">
+        <a href="#" class="sosmed-btn">📘 Facebook</a>
+        <a href="#" class="sosmed-btn">📸 Instagram</a>
+        <a href="#" class="sosmed-btn">🎥 YouTube</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Sparepartku. All Rights Reserved. | Sparepart Motor Yamaha Terpercaya</p>
+  </div>
+</footer>
+
+<!-- ======================================================
+     MODALS
+====================================================== -->
+
+<!-- Modal Login -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-logo">⚡ Sparepartku</div>
+    <h2 class="modal-title">Masuk Akun</h2>
+    <div id="loginError" class="alert-error" style="display:none"></div>
+    <div class="form-group">
+      <label>Username / Email</label>
+      <input type="text" id="loginUsername" placeholder="username atau email" class="form-input"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" class="form-input"/>
+    </div>
+    <button class="btn-primary w-full" onclick="login()" id="btnLogin">Masuk →</button>
+    <p class="modal-switch">Belum punya akun? <a href="#" onclick="switchModal('loginModal','registerModal')">Daftar sekarang</a></p>
+  </div>
+</div>
+
+<!-- Modal Register -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <div class="modal-logo">⚡ Sparepartku</div>
+    <h2 class="modal-title">Buat Akun</h2>
+    <div id="regError" class="alert-error" style="display:none"></div>
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="regNama" placeholder="Nama lengkap Anda" class="form-input"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="regUsername" placeholder="username" class="form-input"/>
+      </div>
+      <div class="form-group">
+        <label>No. Telepon</label>
+        <input type="text" id="regTelp" placeholder="08xxxxxxxxxx" class="form-input"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="email@contoh.com" class="form-input"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="regPassword" placeholder="Min. 6 karakter" class="form-input"/>
+    </div>
+    <button class="btn-primary w-full" onclick="register()" id="btnRegister">Daftar →</button>
+    <p class="modal-switch">Sudah punya akun? <a href="#" onclick="switchModal('registerModal','loginModal')">Masuk di sini</a></p>
+  </div>
+</div>
+
+<!-- Modal Produk Detail -->
+<div class="modal-overlay" id="produkDetailModal">
+  <div class="modal-box modal-wide">
+    <button class="modal-close" onclick="closeModal('produkDetailModal')">✕</button>
+    <div id="produkDetailContent"></div>
+  </div>
+</div>
+
+<!-- Modal Checkout -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+    <h2 class="modal-title">Checkout Pesanan</h2>
+    <div id="checkoutError" class="alert-error" style="display:none"></div>
+    <div class="form-group">
+      <label>Alamat Pengiriman</label>
+      <textarea id="checkoutAlamat" rows="3" placeholder="Jl. Contoh No.1, Kota, Provinsi" class="form-input"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Metode Pembayaran</label>
+      <select id="checkoutMetode" class="form-input">
+        <option value="transfer">Transfer Bank</option>
+        <option value="ewallet">E-Wallet (OVO/GoPay/Dana)</option>
+        <option value="cod">COD (Bayar di Tempat)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Catatan (opsional)</label>
+      <textarea id="checkoutCatatan" rows="2" placeholder="Catatan untuk penjual..." class="form-input"></textarea>
+    </div>
+    <div class="checkout-total">Total: <span id="checkoutTotalDisplay">Rp 0</span></div>
+    <button class="btn-primary w-full" onclick="prosesCheckout()">Buat Pesanan →</button>
+  </div>
+</div>
+
+<!-- Modal Add Produk (Admin) -->
+<div class="modal-overlay" id="addProdukModal">
+  <div class="modal-box modal-wide">
+    <button class="modal-close" onclick="closeModal('addProdukModal')">✕</button>
+    <h2 class="modal-title">Tambah Produk Baru</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nama Produk</label>
+        <input type="text" id="apNama" placeholder="Nama produk" class="form-input"/>
+      </div>
+      <div class="form-group">
+        <label>Kode Produk</label>
+        <input type="text" id="apKode" placeholder="YM-XXX" class="form-input"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Harga (Rp)</label>
+        <input type="number" id="apHarga" placeholder="75000" class="form-input"/>
+      </div>
+      <div class="form-group">
+        <label>Stok</label>
+        <input type="number" id="apStok" placeholder="50" class="form-input"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Kategori</label>
+        <select id="apKategori" class="form-input">
+          <option value="">Pilih Kategori</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tipe Motor</label>
+        <input type="text" id="apTipe" placeholder="NMAX 155" class="form-input"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Deskripsi</label>
+      <textarea id="apDeskripsi" rows="3" placeholder="Deskripsi produk..." class="form-input"></textarea>
+    </div>
+    <button class="btn-primary w-full" onclick="submitAddProduk()">Simpan Produk</button>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast"></div>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="loading-overlay" style="display:none">
+  <div class="spinner"></div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

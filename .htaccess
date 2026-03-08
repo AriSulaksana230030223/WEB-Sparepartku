@@ -1,0 +1,25 @@
+# Sparepartku - Apache Configuration
+# Untuk XAMPP/Apache
+
+Options -Indexes
+RewriteEngine On
+
+# Redirect semua ke index.html kecuali file/folder yang ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?!php/)(.*)$ index.html [L,QSA]
+
+# Keamanan: larang akses langsung ke includes
+<FilesMatch "\.(php)$">
+  <If "%{REQUEST_URI} =~ m#^/sparepartku/includes/#">
+    Order Deny,Allow
+    Deny from all
+  </If>
+</FilesMatch>
+
+# CORS Headers untuk API
+<FilesMatch "api\.php$">
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+  Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</FilesMatch>
